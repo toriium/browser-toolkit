@@ -363,17 +363,50 @@ class SeleniumToolKit(BaseBrowserToolkit):
 
     # --------------------------- START network ---------------------------
 
-    async def get_network_requests(self) -> list[dict]:
+    async def get_network_requests(self) -> list[Request]:
         """
-        Get all network Requests
-        :return:
+        Get all network Requests made since the last call
+
+        The driver must be created with the performance log enabled:
+        options.set_capability("goog:loggingPrefs", {"performance": "ALL"})
+        :return: list[Request]
         """
         if not isinstance(self.driver, ChromiumDriver):
             raise TypeError("Your driver must be a ChromiumDriver type to use this method")
 
         logs_raw = self.driver.get_log("performance")
         parsed_logs = [json.loads(log["message"])["message"] for log in logs_raw]
-        return parsed_logs
+
+        # Cookies and complete headers come in a separate event
+        extra_infos = {
+            log["params"]["requestId"]: log["params"]
+            for log in parsed_logs
+            if log["method"] == "Network.requestWillBeSentExtraInfo"
+        }
+
+        requests: list[Request] = []
+        for log in parsed_logs:
+            if log["method"] != "Network.requestWillBeSent":
+                continue
+
+            params = log["params"]
+            extra_info = extra_infos.get(params["requestId"], {})
+            sent_cookies = [c["cookie"] for c in extra_info.get("associatedCookies", []) if not c["blockedReasons"]]
+            redirect = params.get("redirectResponse")
+            request_type = params.get("type")
+
+            request = Request(
+                method=params["request"]["method"],
+                url=params["request"]["url"],
+                request_id=params["requestId"],
+                cookies={cookie["name"]: cookie["value"] for cookie in sent_cookies},
+                headers=extra_info.get("headers", params["request"]["headers"]),
+                redirect=Redirect(url=redirect["url"]) if redirect else None,
+                type=RequestType(request_type) if request_type in RequestType else RequestType.OTHER,
+            )
+            requests.append(request)
+
+        return requests
 
     async def get_network_response_body(self, request_id: str) -> str:
         """
@@ -382,7 +415,8 @@ class SeleniumToolKit(BaseBrowserToolkit):
         :param request_id: string - network request ID
         :return: str - response body of the network request
         """
-        return await self.execute_cdp_cmd(cmd="Network.getResponseBody", params={"requestId": request_id})
+        response = await self.execute_cdp_cmd(cmd="Network.getResponseBody", params={"requestId": request_id})
+        return response["body"]
 
     # --------------------------- END network ---------------------------
 
@@ -406,7 +440,7 @@ class SeleniumToolKit(BaseBrowserToolkit):
         """
         # Useful for when executing CDP command in a remote driver
         resource = "/session/%s/chromium/send_command_and_get_result" % self.driver.session_id
-        url = self.driver.command_executor._url + resource
+        url = self.driver.command_executor.client_config.remote_server_addr + resource
         body = json.dumps({"cmd": cmd, "params": params})
         response = self.driver.command_executor._request("POST", url, body)
         return response.get("value")
