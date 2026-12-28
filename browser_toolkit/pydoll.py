@@ -6,7 +6,7 @@ from pydoll.browser.chromium.chrome import Chrome
 from pydoll.elements.web_element import WebElement
 
 from browser_toolkit.base_toolkit import BaseBrowserToolkit, BaseWebElement
-from browser_toolkit.types import Cookie, BoundingBox
+from browser_toolkit.types import Cookie, BoundingBox, Request, RequestType, Redirect
 from browser_toolkit.utils import raise_not_implemented
 
 
@@ -321,13 +321,45 @@ class PydollTollKit(BaseBrowserToolkit):
 
     # --------------------------- START network ---------------------------
 
-    async def get_network_requests(self) -> list[dict]:
+    async def get_network_requests(self) -> list[Request]:
         """
         Get all network Requests
-        :return:
+
+        Network events must be enabled before navigating: await page.enable_network_events()
+        :return: list[Request]
         """
-        return await self.page.get_network_logs()
-        pass
+        logs = await self.page.get_network_logs()
+
+        # Cookies and complete headers come in a separate event
+        extra_infos = {
+            log["params"]["requestId"]: log["params"]
+            for log in logs
+            if log["method"] == "Network.requestWillBeSentExtraInfo"
+        }
+
+        requests: list[Request] = []
+        for log in logs:
+            if log["method"] != "Network.requestWillBeSent":
+                continue
+
+            params = log["params"]
+            extra_info = extra_infos.get(params["requestId"], {})
+            sent_cookies = [c["cookie"] for c in extra_info.get("associatedCookies", []) if not c["blockedReasons"]]
+            redirect = params.get("redirectResponse")
+            request_type = params.get("type")
+
+            request = Request(
+                method=params["request"]["method"],
+                url=params["request"]["url"],
+                request_id=params["requestId"],
+                cookies={cookie["name"]: cookie["value"] for cookie in sent_cookies},
+                headers=extra_info.get("headers", params["request"]["headers"]),
+                redirect=Redirect(url=redirect["url"]) if redirect else None,
+                type=RequestType(request_type) if request_type in RequestType else RequestType.OTHER,
+            )
+            requests.append(request)
+
+        return requests
 
     async def get_network_response_body(self, request_id: str) -> str:
         """

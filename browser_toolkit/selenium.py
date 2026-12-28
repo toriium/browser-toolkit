@@ -16,7 +16,17 @@ from selenium.webdriver.remote.webdriver import WebDriver, WebElement
 
 from browser_toolkit.base_toolkit import BaseBrowserToolkit, BaseWebElement
 from browser_toolkit.types import Cookie, BoundingBox, Request, RequestType, Redirect
-from browser_toolkit.selenium_toolkit.utils import create_locator
+from selenium.webdriver.common.by import By
+
+
+def create_locator(query_selector: str) -> tuple:
+    if query_selector[0] == "/":
+        locator = (By.XPATH, query_selector)
+    else:
+        locator = (By.CSS_SELECTOR, query_selector)
+
+    return locator
+
 
 
 class SeleniumWebElement(BaseWebElement):
