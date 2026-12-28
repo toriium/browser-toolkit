@@ -1,11 +1,20 @@
 from typing import Self, Any
 
 from playwright._impl._api_structures import SetCookieParam
-from playwright.async_api import Page, Request, Browser, TimeoutError, ElementHandle, Cookie as PlaywrightCookie
+from playwright.async_api import (
+    Page,
+    Browser,
+    TimeoutError,
+    ElementHandle,
+    Cookie as PlaywrightCookie,
+    Request as PlaywrightRequest,
+)
 
 from browser_toolkit.base_toolkit import BaseBrowserToolkit, BaseWebElement
-from browser_toolkit.types import Cookie, BoundingBox
-from browser_toolkit.utils import raise_not_implemented
+from browser_toolkit.types import Cookie, BoundingBox, Request, RequestType, Redirect
+
+# Playwright reports resource types in lowercase
+REQUEST_TYPES = {request_type.value.lower(): request_type for request_type in RequestType}
 
 
 class PlaywrightWebElement(BaseWebElement):
@@ -109,6 +118,14 @@ class PlaywrightTollKit(BaseBrowserToolkit):
     def __init__(self, browser: Browser, page: Page, *args, **kwargs):
         self.browser: Browser = browser
         self.page: Page = page
+
+        # Dictionary to store requests made by the page
+        self._requests: dict[str, PlaywrightRequest] = {}
+        self.page.on("request", self._save_request)
+
+    def _save_request(self, request: PlaywrightRequest) -> None:
+        request_id = str(len(self._requests))
+        self._requests[request_id] = request
 
     # --------------------------- START session management ---------------------------
 
@@ -316,11 +333,31 @@ class PlaywrightTollKit(BaseBrowserToolkit):
 
     async def get_network_requests(self) -> list[Request]:
         """
-        Get all network Requests
-        :return:
+        Get all network Requests made by the page since the toolkit was created
+        :return: list[Request]
         """
-        # return await self.page.requests()
-        pass
+        requests: list[Request] = []
+        for request_id, raw_request in list(self._requests.items()):
+            headers = await raw_request.all_headers()
+            cookies = {}
+            for cookie in headers.get("cookie", "").split("; "):
+                name, separator, value = cookie.partition("=")
+                if separator:
+                    cookies[name] = value
+
+            redirected_from = raw_request.redirected_from
+            request = Request(
+                method=raw_request.method,
+                url=raw_request.url,
+                request_id=request_id,
+                cookies=cookies,
+                headers=headers,
+                redirect=Redirect(url=redirected_from.url) if redirected_from else None,
+                type=REQUEST_TYPES.get(raw_request.resource_type, RequestType.OTHER),
+            )
+            requests.append(request)
+
+        return requests
 
     async def get_network_response_body(self, request_id: str) -> str:
         """
@@ -329,7 +366,10 @@ class PlaywrightTollKit(BaseBrowserToolkit):
         :param request_id: string - network request ID
         :return: str - response body of the network request
         """
-        raise_not_implemented()
+        response = await self._requests[request_id].response()
+        if response is None:
+            raise ValueError("Request has no response")
+        return await response.text()
 
     # --------------------------- END network ---------------------------
 

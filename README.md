@@ -110,7 +110,7 @@ BaseBrowserToolkit:
 | Page data | `get_attribute` | ✅ | ✅ | ✅ | ✅ | Gets an element's attribute value |
 | Page data | `save_screenshot` | ✅ | ✅ | ✅ | ✅ | Saves a screenshot of the page |
 | Network | `get_network_requests` | ✅ | ✅ | ✅ | ✅ | Gets all network requests |
-| Network | `get_network_response_body` | ✅ | ✅ | ❌ | ❌ | Gets a request's response body |
+| Network | `get_network_response_body` | ✅ | ✅ | ✅ | ✅ | Gets a request's response body |
 | Scripts | `execute_script` | ✅ | ✅ | ✅ | ✅ | Runs JavaScript on the page |
 | Scripts | `execute_cdp_cmd` | ❌ | ✅ | ✅ | ✅ | Runs a Chrome DevTools Protocol command |
 | Wait | `element_is_present` | ✅ | ✅ | ✅ | ✅ | Waits for an element to exist |

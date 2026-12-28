@@ -6,7 +6,7 @@ from datetime import datetime
 from random import uniform
 from typing import Self, Any
 
-from browser_toolkit.types import Cookie, BoundingBox
+from browser_toolkit.types import Cookie, BoundingBox, Request
 
 
 
@@ -387,7 +387,7 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
 
     # --------------------------- START network ---------------------------
     @abstractmethod
-    async def get_network_requests(self) -> list[dict]:
+    async def get_network_requests(self) -> list[Request]:
         """
         Get all network Requests
         :return:

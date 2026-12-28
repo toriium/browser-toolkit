@@ -4,7 +4,7 @@ license = "MIT"
 version = "0.0.1a4"
 description = "Toolkit that provides a single inteface to interact with different browser automations."
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.14"
 dependencies = [
     "camoufox>=0.4.11",
     "playwright>=1.60.0",
@@ -24,12 +24,13 @@ target-version = "py312"
 
 [dependency-groups]
 dev = [
-    "anyio>=4.13.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
     "webdriver-manager>=4.1.2",
 ]
 
 [tool.pytest.ini_options]
-anyio_mode = "auto"
+asyncio_mode = "auto"
 
 
 
