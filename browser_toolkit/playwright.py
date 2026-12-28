@@ -331,7 +331,7 @@ class PlaywrightTollKit(BaseBrowserToolkit):
 
     # --------------------------- START network ---------------------------
 
-    async def get_network_requests(self) -> list[Request]:
+    async def get_all_network_requests(self) -> list[Request]:
         """
         Get all network Requests made by the page since the toolkit was created
         :return: list[Request]

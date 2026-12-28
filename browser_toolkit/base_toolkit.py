@@ -387,12 +387,27 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
 
     # --------------------------- START network ---------------------------
     @abstractmethod
-    async def get_network_requests(self) -> list[Request]:
+    async def get_all_network_requests(self) -> list[Request]:
         """
         Get all network Requests
         :return:
         """
         pass
+
+    async def get_network_request_filter(self, url: str) -> list[Request]:
+        """
+        Gets the network request matching the given URL
+
+        :param url: string - URL to filter network requests
+        :return: list[Request] - network requests matching the URL
+        """
+        all_requests = await self.get_all_network_requests()
+
+        requests_matched = [] 
+        for request in all_requests:
+            if url in request.url:
+                requests_matched.append(request)
+        return requests_matched
 
     @abstractmethod
     async def get_network_response_body(self, request_id: str) -> str:

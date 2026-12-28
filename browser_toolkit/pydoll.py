@@ -321,7 +321,7 @@ class PydollTollKit(BaseBrowserToolkit):
 
     # --------------------------- START network ---------------------------
 
-    async def get_network_requests(self) -> list[Request]:
+    async def get_all_network_requests(self) -> list[Request]:
         """
         Get all network Requests
 

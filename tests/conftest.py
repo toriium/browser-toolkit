@@ -23,7 +23,7 @@ async def pydoll_toolkit():
 @asynccontextmanager
 async def selenium_toolkit():
     options = webdriver.ChromeOptions()
-    # Required by get_network_requests
+    # Required by get_all_network_requests
     options.set_capability("goog:loggingPrefs", {"performance": "ALL"})
     driver = webdriver.Chrome(options=options)
     try:
