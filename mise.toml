@@ -1,0 +1,10 @@
+[tasks.install]
+description = "Install the Playwright and Camoufox browsers"
+run = [
+    "uv run playwright install",
+    "uv run camoufox fetch",
+]
+
+[tasks.test]
+description = "Run the tests with 2 parallel workers"
+run = "uv run python -m pytest -n 2"

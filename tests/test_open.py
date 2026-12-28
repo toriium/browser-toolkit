@@ -1,14 +1,10 @@
-import time
-
-from tests.get_driver import get_selenium_toolkit
+import pytest
 
 
-def test_webdriver_is_open():
-    stk = get_selenium_toolkit()
+async def test_close_browser(btk):
+    await btk.goto("https://webscraper.io/test-sites/e-commerce/allinone/product/545")
 
-    stk.goto("https://webscraper.io/test-sites/e-commerce/allinone/product/545")
+    await btk.close_browser()
 
-    time.sleep(2)
-    stk.quit()
-
-    assert not stk.webdriver_is_open()
+    with pytest.raises(Exception):
+        await btk.goto("https://webscraper.io/test-sites/e-commerce/allinone/product/545")
