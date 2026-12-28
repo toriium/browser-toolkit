@@ -8,7 +8,7 @@ async def test_element_is_present():
     await btk.goto("https://webscraper.io/test-sites/e-commerce/allinone/product/60")
     await btk.element_is_present(selector='[class="pull-right price"]', timeout=5)
 
-    await btk.close()
+    await btk.close_browser()
 
 
 if __name__ == "__main__":
