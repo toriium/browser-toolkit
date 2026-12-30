@@ -8,3 +8,10 @@ run = [
 [tasks.test]
 description = "Run the tests with 2 parallel workers"
 run = "uv run python -m pytest -n 2"
+
+[tasks.format]
+description = "Format the code and apply the lint fixes with Ruff"
+run = [
+    "uv run ruff check --fix --exit-zero",
+    "uv run ruff format",
+]

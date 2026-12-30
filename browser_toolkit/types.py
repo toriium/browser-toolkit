@@ -9,10 +9,12 @@ class BoundingBox(BaseModel):
     """
     Represents the position and size of an element on the page.
     """
+
     x: float = Field(description="the x coordinate of the element in pixels")
     y: float = Field(description="the y coordinate of the element in pixels")
     width: float = Field(description="the width of the element in pixels")
     height: float = Field(description="the height of the element in pixels")
+
 
 class Cookie(BaseModel):
     name: str
@@ -24,7 +26,7 @@ class Cookie(BaseModel):
     httpOnly: bool | None = None
     secure: bool | None = None
     sameSite: Literal["Lax", "None", "Strict"] | None = None
-    partitionKey: str | None | None = None
+    partitionKey: str | None = None
 
 
 class LocalStorage(BaseModel):

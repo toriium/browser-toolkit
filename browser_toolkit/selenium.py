@@ -1,22 +1,21 @@
 import json
 import time
-from typing import Self, Any, Union
 from http.cookies import SimpleCookie
+from typing import Any, Self
 
-from selenium.webdriver.chromium.webdriver import ChromiumDriver
-from selenium.webdriver.common.by import By
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.support.wait import WebDriverWait
 from selenium.common.exceptions import (
-    TimeoutException,
     NoSuchElementException,
+    TimeoutException,
     WebDriverException,
 )
+from selenium.webdriver.chromium.webdriver import ChromiumDriver
+from selenium.webdriver.common.by import By
 from selenium.webdriver.remote.webdriver import WebDriver, WebElement
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.wait import WebDriverWait
 
 from browser_toolkit.base_toolkit import BaseBrowserToolkit, BaseWebElement
-from browser_toolkit.types import Cookie, BoundingBox, Request, RequestType, Redirect
-from selenium.webdriver.common.by import By
+from browser_toolkit.types import BoundingBox, Cookie, Redirect, Request, RequestType
 
 
 def create_locator(query_selector: str) -> tuple:
@@ -26,7 +25,6 @@ def create_locator(query_selector: str) -> tuple:
         locator = (By.CSS_SELECTOR, query_selector)
 
     return locator
-
 
 
 class SeleniumWebElement(BaseWebElement):
@@ -81,7 +79,7 @@ class SeleniumWebElement(BaseWebElement):
         """
         self.web_element.parent.execute_script("arguments[0].click();", self.web_element)
 
-    async def type(self, text: str, interval: float | int = 0, clear_before: bool = False) -> None:
+    async def type(self, text: str, interval: float = 0, clear_before: bool = False) -> None:
         """
         Fills the element with the text
 
@@ -137,8 +135,8 @@ class SeleniumWebElement(BaseWebElement):
 
 
 class SeleniumToolKit(BaseBrowserToolkit):
-    def __init__(self, driver: Union[WebDriver, ChromiumDriver], *args, **kwargs):
-        self.driver: Union[WebDriver, ChromiumDriver] = driver
+    def __init__(self, driver: WebDriver | ChromiumDriver, *args, **kwargs):
+        self.driver: WebDriver | ChromiumDriver = driver
 
     def _find_element(self, selector: str) -> WebElement:
         if selector[0] == "/":
@@ -175,7 +173,7 @@ class SeleniumToolKit(BaseBrowserToolkit):
             if selector[0] == "/":
                 element = self.driver.find_element(By.XPATH, selector)
             else:
-                element =  self.driver.find_element(By.CSS_SELECTOR, selector)
+                element = self.driver.find_element(By.CSS_SELECTOR, selector)
         except NoSuchElementException:
             return None
         return SeleniumWebElement(web_element=element)
@@ -227,7 +225,7 @@ class SeleniumToolKit(BaseBrowserToolkit):
         element = self._find_element(selector=selector)
         self.driver.execute_script("arguments[0].click();", element)
 
-    async def type(self, text: str, selector: str, interval: float | int = 0, clear_before: bool = False) -> None:
+    async def type(self, text: str, selector: str, interval: float = 0, clear_before: bool = False) -> None:
         """
         Fills the element matching the selector with the text
 
@@ -779,4 +777,5 @@ class SeleniumToolKit(BaseBrowserToolkit):
             return None
 
         return response_body
+
     # --------------------------- END extra methods (not part of BaseBrowserToolkit) ---------------------------

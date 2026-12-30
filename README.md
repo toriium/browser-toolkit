@@ -36,6 +36,7 @@ from playwright.async_api import async_playwright
 from browser_toolkit.playwright import PlaywrightTollKit
 import asyncio
 
+
 async def main():
     # Create an instance
     async with async_playwright() as p:
@@ -44,24 +45,25 @@ async def main():
 
         # Pass instance to BrowserToolKit
         btk = PlaywrightTollKit(browser=browser, page=page)
-        
+
         # Navigate to a website
-        await btk.goto('https://www.example.com')
-        
+        await btk.goto("https://www.example.com")
+
         # Create a selector
-        se_class = '.class1'
-        
+        se_class = ".class1"
+
         # Use BrowserToolKit to find a web element
         web_element = await btk.selector(selector=se_class)
-    
+
         # With returned web_element use click() method
         await web_element.click()
-        
+
         # Or you can click directly with BrowserToolKit
         await btk.click(selector=se_class)
-        
+
         # close instance with BrowserToolKit
         await btk.close()
+
 
 if __name__ == "__main__":
     asyncio.run(main())

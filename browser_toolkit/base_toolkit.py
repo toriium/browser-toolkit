@@ -4,12 +4,9 @@ import inspect
 from abc import ABC, abstractmethod
 from datetime import datetime
 from random import uniform
-from typing import Self, Any
+from typing import Any, Self
 
-from browser_toolkit.types import Cookie, BoundingBox, Request
-
-
-
+from browser_toolkit.types import BoundingBox, Cookie, Request
 
 
 class BaseWebElement(ABC):
@@ -31,7 +28,6 @@ class BaseWebElement(ABC):
         :param attribute: string - attribute name
         :return: str - attribute of the element
         """
-        pass
 
     @abstractmethod
     async def get_position(self) -> BoundingBox:
@@ -40,8 +36,6 @@ class BaseWebElement(ABC):
 
         :return: BoundingBox - position of the element
         """
-        pass
-
 
     @abstractmethod
     async def click(self, hold_time: int = 0) -> None:
@@ -51,7 +45,6 @@ class BaseWebElement(ABC):
         :param hold_time: int - time to keep the mouse button pressed in seconds (default: 0)
         :return:
         """
-        pass
 
     @abstractmethod
     async def click_js(self) -> None:
@@ -60,10 +53,9 @@ class BaseWebElement(ABC):
 
         :return:
         """
-        pass
 
     @abstractmethod
-    async def type(self, text: str, interval: float | int = 0, clear_before: bool = False) -> None:
+    async def type(self, text: str, interval: float = 0, clear_before: bool = False) -> None:
         """
         Fills the element with the text
 
@@ -72,7 +64,6 @@ class BaseWebElement(ABC):
         :param clear_before: bool - whether to clear the field before filling
         :return:
         """
-        pass
 
     @abstractmethod
     async def clear(self) -> None:
@@ -81,7 +72,6 @@ class BaseWebElement(ABC):
 
         :return:
         """
-        pass
 
     @abstractmethod
     async def query(self, selector: str) -> Self | None:
@@ -90,7 +80,6 @@ class BaseWebElement(ABC):
         :param selector:
         :return:
         """
-        pass
 
     @abstractmethod
     async def query_all(self, selector: str) -> list[Self]:
@@ -99,7 +88,6 @@ class BaseWebElement(ABC):
         :param selector:
         :return:
         """
-        pass
 
 
 def now_str() -> str:
@@ -170,7 +158,7 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
         first, last = range_time
 
         if not (first >= 0 and last >= first):
-            raise ValueError(f"range_time must be a tuple with positive values")
+            raise ValueError("range_time must be a tuple with positive values")
 
         self._wait_time_range = range_time
 
@@ -193,7 +181,6 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
         Closes the browser process and all its pages
         :return:
         """
-        pass
 
     # --------------------------- END session management ---------------------------
 
@@ -205,7 +192,6 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
         :param selector:
         :return: BaseWebElement | None
         """
-        pass
 
     @abstractmethod
     async def query_all(self, selector: str) -> list[BaseWebElement]:
@@ -214,7 +200,6 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
         :param selector: str
         :return: list[BaseWebElement]
         """
-        pass
 
     # --------------------------- END selectors ---------------------------
 
@@ -229,8 +214,6 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
         :return:
         """
 
-        pass
-
     @abstractmethod
     async def click(self, selector: str, hold_time: int = 0) -> None:
         """
@@ -240,7 +223,6 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
         :param hold_time: int - time to keep the mouse button pressed in seconds (default: 0)
         :return:
         """
-        pass
 
     @abstractmethod
     async def click_js(self, selector: str) -> None:
@@ -250,10 +232,9 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
         :param selector: string - CSS selector or XPath
         :return:
         """
-        pass
 
     @abstractmethod
-    async def type(self, text: str, selector: str,interval: float | int = 0, clear_before: bool = False) -> None:
+    async def type(self, text: str, selector: str, interval: float = 0, clear_before: bool = False) -> None:
         """
         Fills the element matching the selector with the text
 
@@ -263,7 +244,6 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
         :param clear_before: bool - whether to clear the field before filling
         :return:
         """
-        pass
 
     @abstractmethod
     async def clear(self, selector: str) -> None:
@@ -273,7 +253,6 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
         :param selector: string - CSS selector or XPath
         :return:
         """
-        pass
 
     @abstractmethod
     async def scroll_to_element(self, selector: str) -> None:
@@ -283,7 +262,6 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
         :param selector: string - CSS selector or XPath
         :return:
         """
-        pass
 
     @abstractmethod
     async def scroll_to_top(self) -> None:
@@ -292,7 +270,6 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
 
         :return:
         """
-        pass
 
     @abstractmethod
     async def scroll_to_bottom(self) -> None:
@@ -301,7 +278,6 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
 
         :return:
         """
-        pass
 
     @abstractmethod
     async def reload(self) -> None:
@@ -310,7 +286,6 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
 
         :return:
         """
-        pass
 
     @abstractmethod
     async def hard_reload(self) -> None:
@@ -319,7 +294,6 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
 
         :return:
         """
-        pass
 
     # --------------------------- END Actions ---------------------------
 
@@ -332,7 +306,6 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
 
         :return: str - current URL
         """
-        pass
 
     @property
     @abstractmethod
@@ -342,7 +315,6 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
 
         :return: str - page title
         """
-        pass
 
     @property
     @abstractmethod
@@ -352,7 +324,6 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
 
         :return: str - page source
         """
-        pass
 
     @abstractmethod
     async def get_text(self, selector: str) -> str:
@@ -372,7 +343,6 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
         :param attribute: string - attribute name
         :return: str - attribute of the element
         """
-        pass
 
     @abstractmethod
     async def save_screenshot(self, file_path: str) -> None:
@@ -381,7 +351,6 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
         :param file_path:
         :return:
         """
-        pass
 
     # --------------------------- END page data ---------------------------
 
@@ -392,7 +361,6 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
         Get all network Requests
         :return:
         """
-        pass
 
     async def get_network_request_filter(self, url: str) -> list[Request]:
         """
@@ -403,7 +371,7 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
         """
         all_requests = await self.get_all_network_requests()
 
-        requests_matched = [] 
+        requests_matched = []
         for request in all_requests:
             if url in request.url:
                 requests_matched.append(request)
@@ -417,7 +385,6 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
         :param request_id: string - network request ID
         :return: str - response body of the network request
         """
-        pass
 
     # --------------------------- END network ---------------------------
 
@@ -430,7 +397,6 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
         :param script: string - JavaScript code to execute
         :return:
         """
-        pass
 
     @abstractmethod
     async def execute_cdp_cmd(self, cmd: str, params: dict) -> Any:
@@ -441,7 +407,6 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
         :param params: dict - parameters for the CDP command
         :return:
         """
-        pass
 
     # --------------------------- END scripts ---------------------------
 
@@ -455,7 +420,6 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
         :param timeout: int - seconds to wait for the element
         :return: bool - whether the element is present
         """
-        pass
 
     @abstractmethod
     async def element_is_visible(self, selector: str, timeout: int) -> bool:
@@ -466,7 +430,6 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
         :param timeout: int - seconds to wait for the element
         :return: bool - whether the element is visible
         """
-        pass
 
     @abstractmethod
     async def element_is_invisible(self, selector: str, timeout: int) -> bool:
@@ -477,7 +440,6 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
         :param timeout: int - seconds to wait for the element
         :return: bool - whether the element is invisible
         """
-        pass
 
     @abstractmethod
     async def element_is_clickable(self, selector: str, timeout: int) -> bool:
@@ -488,7 +450,6 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
         :param timeout: int - seconds to wait for the element
         :return: bool - whether the element is clickable
         """
-        pass
 
     @abstractmethod
     async def text_is_present(self, text: str, selector: str, timeout: int) -> bool:
@@ -500,7 +461,6 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
         :param timeout: int - seconds to wait for the element
         :return: bool - whether the text is present in the element
         """
-        pass
 
     @abstractmethod
     async def alert_is_present(self, timeout: int, message: str) -> bool:
@@ -511,7 +471,6 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
         :param message: str - alert message
         :return: bool - whether an alert is present
         """
-        pass
 
     @abstractmethod
     async def page_is_loading(self, timeout: int) -> bool:
@@ -521,7 +480,6 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
         :param timeout: int - seconds to wait for the page to be ready
         :return: bool - whether the page is ready
         """
-        pass
 
     # --------------------------- END wait ---------------------------
 
@@ -532,7 +490,6 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
         Gets all cookies
         :return: list[Cookie]
         """
-        pass
 
     async def get_cookies_filter(
         self, name: str | None = None, domain: str | None = None, path: str | None = None
@@ -568,7 +525,6 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
         :param cookie: Cookie - cookie to add
         :return:
         """
-        pass
 
     async def add_cookies(self, cookies: list[Cookie]) -> None:
         """
@@ -586,7 +542,6 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
         Deletes all cookies from the current session
         :return:
         """
-        pass
 
     @abstractmethod
     async def delete_cookie_by_name(self, name: str) -> None:
@@ -596,7 +551,6 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
         :param name: string - name of the cookie to delete
         :return:
         """
-        pass
 
     @abstractmethod
     async def delete_cookie_filter(
@@ -610,7 +564,6 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
         :param path:
         :return:
         """
-        pass
 
     @abstractmethod
     async def get_all_local_storage(self) -> dict:
@@ -618,7 +571,6 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
         Gets all local storage
         :return: dict
         """
-        pass
 
     async def get_local_storage(self, name: str) -> str | None:
         """
@@ -646,7 +598,7 @@ class BaseBrowserToolkit(ABC, AutoDecorate):
         Deletes all local storage items
         :return:
         """
-        script = 'localStorage.clear();'
+        script = "localStorage.clear();"
         await self.execute_script(script)
 
     async def delete_local_storage(self, name: str) -> None:

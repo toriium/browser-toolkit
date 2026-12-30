@@ -1,17 +1,17 @@
-from typing import Self, Any
+from typing import Any, Self
 
 from playwright._impl._api_structures import SetCookieParam
 from playwright.async_api import (
-    Page,
     Browser,
-    TimeoutError,
     ElementHandle,
-    Cookie as PlaywrightCookie,
-    Request as PlaywrightRequest,
+    Page,
+    TimeoutError,
 )
+from playwright.async_api import Cookie as PlaywrightCookie
+from playwright.async_api import Request as PlaywrightRequest
 
 from browser_toolkit.base_toolkit import BaseBrowserToolkit, BaseWebElement
-from browser_toolkit.types import Cookie, BoundingBox, Request, RequestType, Redirect
+from browser_toolkit.types import BoundingBox, Cookie, Redirect, Request, RequestType
 
 # Playwright reports resource types in lowercase
 REQUEST_TYPES = {request_type.value.lower(): request_type for request_type in RequestType}
@@ -62,7 +62,7 @@ class PlaywrightWebElement(BaseWebElement):
         :param hold_time: int - time to keep the mouse button pressed in seconds (default: 0)
         :return:
         """
-        await self.web_element.click(delay=hold_time*1000)
+        await self.web_element.click(delay=hold_time * 1000)
 
     async def click_js(self) -> None:
         """
@@ -72,7 +72,7 @@ class PlaywrightWebElement(BaseWebElement):
         """
         await self.web_element.evaluate("element => element.click()")
 
-    async def type(self, text: str, interval: float | int = 0, clear_before: bool = False) -> None:
+    async def type(self, text: str, interval: float = 0, clear_before: bool = False) -> None:
         """
         Fills the element with the text
 
@@ -189,7 +189,7 @@ class PlaywrightTollKit(BaseBrowserToolkit):
         :param hold_time: int - time to keep the mouse button pressed in seconds (default: 0)
         :return:
         """
-        await self.page.locator(selector=selector).click(delay=hold_time*1000)
+        await self.page.locator(selector=selector).click(delay=hold_time * 1000)
 
     async def click_js(self, selector: str) -> None:
         """
@@ -201,7 +201,7 @@ class PlaywrightTollKit(BaseBrowserToolkit):
         command = f"document.querySelector('{selector}').click()"
         await self.execute_script(script=command)
 
-    async def type(self, text: str, selector: str, interval: float | int = 0, clear_before: bool = False) -> None:
+    async def type(self, text: str, selector: str, interval: float = 0, clear_before: bool = False) -> None:
         """
         Fills the element matching the selector with the text
 

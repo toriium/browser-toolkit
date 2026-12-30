@@ -1,5 +1,5 @@
+from playwright.async_api import Browser, Page, async_playwright
 
-from playwright.async_api import async_playwright, Browser, Page
 from browser_toolkit.playwright import PlaywrightTollKit
 
 

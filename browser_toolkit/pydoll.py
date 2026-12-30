@@ -1,12 +1,13 @@
-from typing import Self, Any
+from typing import Any, Self
 
-from pydoll.protocol.network.types import CookieParam, Cookie as PydollCookie
-from pydoll.browser.tab import Tab
 from pydoll.browser.chromium.chrome import Chrome
+from pydoll.browser.tab import Tab
 from pydoll.elements.web_element import WebElement
+from pydoll.protocol.network.types import Cookie as PydollCookie
+from pydoll.protocol.network.types import CookieParam
 
 from browser_toolkit.base_toolkit import BaseBrowserToolkit, BaseWebElement
-from browser_toolkit.types import Cookie, BoundingBox, Request, RequestType, Redirect
+from browser_toolkit.types import BoundingBox, Cookie, Redirect, Request, RequestType
 from browser_toolkit.utils import raise_not_implemented
 
 
@@ -65,7 +66,7 @@ class PydollWebElement(BaseWebElement):
         """
         await self.web_element.click_using_js()
 
-    async def type(self, text: str, interval: float | int = 0, clear_before: bool = False) -> None:
+    async def type(self, text: str, interval: float = 0, clear_before: bool = False) -> None:
         """
         Fills the element with the text
 
@@ -187,7 +188,7 @@ class PydollTollKit(BaseBrowserToolkit):
         element = await self.page.query(expression=selector, timeout=0, find_all=False, raise_exc=True)
         await element.click_using_js()
 
-    async def type(self, text: str, selector: str, interval: float | int = 0, clear_before: bool = False) -> None:
+    async def type(self, text: str, selector: str, interval: float = 0, clear_before: bool = False) -> None:
         """
         Fills the element matching the selector with the text
 
@@ -256,7 +257,6 @@ class PydollTollKit(BaseBrowserToolkit):
         :return:
         """
         await self.page.refresh(ignore_cache=True)
-
 
     # --------------------------- END Actions ---------------------------
 
@@ -456,7 +456,6 @@ class PydollTollKit(BaseBrowserToolkit):
         element_text = await element.get_text()
         return text in element_text
 
-
     async def alert_is_present(self, timeout: int, message: str) -> bool:
         """
         Checks if an alert is present
@@ -568,7 +567,5 @@ class PydollTollKit(BaseBrowserToolkit):
             return {}
         local_storage = raw["result"]["result"]["value"]
         return local_storage
-
-
 
     # --------------------------- END session data ---------------------------
