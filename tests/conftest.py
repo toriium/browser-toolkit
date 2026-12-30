@@ -1,12 +1,12 @@
 from contextlib import asynccontextmanager
 
 import pytest
-from camoufox import AsyncCamoufox
+from camoucat import AsyncCamoucat
 from playwright.async_api import async_playwright
 from pydoll.browser.chromium.chrome import Chrome
 from selenium import webdriver
 
-from browser_toolkit.camoufox import CamoufoxTollKit
+from browser_toolkit.camoucat import CamoucatTollKit
 from browser_toolkit.playwright import PlaywrightTollKit
 from browser_toolkit.pydoll import PydollTollKit
 from browser_toolkit.selenium import SeleniumToolKit
@@ -40,16 +40,16 @@ async def playwright_toolkit():
 
 
 @asynccontextmanager
-async def camoufox_toolkit():
-    async with AsyncCamoufox() as browser:
-        yield CamoufoxTollKit(browser=browser, page=await browser.new_page())
+async def camoucat_toolkit():
+    async with AsyncCamoucat() as browser:
+        yield CamoucatTollKit(browser=browser, page=await browser.new_page())
 
 
 TOOLKITS = {
     "pydoll": pydoll_toolkit,
     "selenium": selenium_toolkit,
     "playwright": playwright_toolkit,
-    "camoufox": camoufox_toolkit,
+    "camoucat": camoucat_toolkit,
 }
 
 

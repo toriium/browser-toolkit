@@ -1,5 +1,5 @@
 from .playwright import PlaywrightTollKit
-from .camoufox import CamoufoxTollKit
+from .camoucat import CamoucatTollKit
 from .pydoll import PydollTollKit
 from .selenium import SeleniumToolKit
 from .base_toolkit import BaseBrowserToolkit, Cookie

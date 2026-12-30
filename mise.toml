@@ -1,8 +1,8 @@
 [tasks.install]
-description = "Install the Playwright and Camoufox browsers"
+description = "Install the Playwright and Camoucat browsers"
 run = [
     "uv run playwright install",
-    "uv run camoufox fetch",
+    "uv run camoucat fetch",
 ]
 
 [tasks.test]

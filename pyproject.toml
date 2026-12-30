@@ -6,7 +6,7 @@ description = "Toolkit that provides a single inteface to interact with differen
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
-    "camoufox>=0.4.11",
+    "camoucat>=0.5.13",
     "playwright>=1.60.0",
     "pydantic>=2.13.4",
     "pydoll-python>=2.23.0",

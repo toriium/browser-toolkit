@@ -6,7 +6,7 @@ Browser Toolkit provides a single agnostic interface to interact with different 
 Supported automations include:
 - Selenium
 - Playwright
-- Camoufox (Via Playwright implementation)
+- Camoucat, formerly Camoufox (Via Playwright implementation).
 - Pydoll
 
 Features that currently browser-toolkit can offer:
@@ -72,7 +72,7 @@ if __name__ == "__main__":
 
 BaseWebElement:
 
-| Method | Pydoll | Selenium | Playwright | Camoufox | Description |
+| Method | Pydoll | Selenium | Playwright | Camoucat | Description |
 |---|:---:|:---:|:---:|:---:|---|
 | `get_text` | ✅ | ✅ | ✅ | ✅ | Gets the element's text |
 | `get_attribute` | ✅ | ✅ | ✅ | ✅ | Gets an attribute value |
@@ -87,7 +87,7 @@ BaseWebElement:
 
 BaseBrowserToolkit:
 
-| Category | Method | Pydoll | Selenium | Playwright | Camoufox | Description |
+| Category | Method | Pydoll | Selenium | Playwright | Camoucat | Description |
 |---|---|:---:|:---:|:---:|:---:|---|
 | Session management | `close_page` | ✅ | ✅ | ✅ | ✅ | Closes the current tab |
 | Session management | `close_browser` | ✅ | ✅ | ✅ | ✅ | Closes the browser and all tabs |
