@@ -155,7 +155,7 @@ requires-dist = [
     { name = "camoucat", specifier = ">=0.5.13" },
     { name = "playwright", specifier = ">=1.60.0" },
     { name = "pydantic", specifier = ">=2.13.4" },
-    { name = "pydoll-python", specifier = ">=2.23.0" },
+    { name = "pydoll-python", specifier = ">=3.0.1" },
     { name = "selenium", specifier = ">=4.44.0" },
 ]
 
@@ -772,7 +772,7 @@ wheels = [
 
 [[package]]
 name = "pydoll-python"
-version = "2.23.0"
+version = "3.0.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiofiles" },
@@ -781,9 +781,9 @@ dependencies = [
     { name = "typing-extensions" },
     { name = "websockets" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/58/4c/4717fd35a3bf37dcfcb1de757df160af095625034dd5e238ad100c65148e/pydoll_python-2.23.0.tar.gz", hash = "sha256:0535fb9665e7a427ebdf680d7a97f8092f064a5ba2b7ce60eb07b8ee5ca43b6a", size = 239400, upload-time = "2026-05-22T02:03:02.187Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/65/68/c0466cc888f5efcbdddce1cb3ac3a5a3daef6596a67c2ee8027626101648/pydoll_python-3.0.1.tar.gz", hash = "sha256:703f419ea13b74db76780b5d1979f60983e89b019ca75ff360699fc84a02949d", size = 454805, upload-time = "2026-11-08T11:38:42.986Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e1/57/e5f58d4d64600e8c6874a47a9a1add601809fb41c8b7252b447182c8a192/pydoll_python-2.23.0-py3-none-any.whl", hash = "sha256:622f297bd6635a7c6a6ee4c2e9db046f9059bd29e2669a58c99ccd59b833275b", size = 280982, upload-time = "2026-05-22T02:03:03.641Z" },
+    { url = "https://files.pythonhosted.org/packages/c1/b2/090f78c12345ff6f408b713d47229bf814cd2d771000c2f6ff260a301c6e/pydoll_python-3.0.1-py3-none-any.whl", hash = "sha256:6a4fb68dac6594464ec40f1a0928c65634fdc328e26fdeca6a078031f89c6163", size = 511686, upload-time = "2026-11-08T11:38:44.12Z" },
 ]
 
 [[package]]

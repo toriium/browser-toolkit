@@ -9,7 +9,7 @@ dependencies = [
     "camoucat>=0.5.13",
     "playwright>=1.60.0",
     "pydantic>=2.13.4",
-    "pydoll-python>=2.23.0",
+    "pydoll-python>=3.0.1",
     "selenium>=4.44.0",
 ]
 

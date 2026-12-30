@@ -20,7 +20,7 @@ class PydollWebElement(BaseWebElement):
 
         :return: str - text of the element
         """
-        text = await self.web_element.text
+        text = await self.web_element.text()
         return text or ""
 
     async def get_attribute(self, attribute: str) -> str | None:
@@ -38,7 +38,7 @@ class PydollWebElement(BaseWebElement):
 
         :return: BoundingBox - position of the element
         """
-        bounding_box = await self.web_element.bounds
+        bounding_box = await self.web_element.bounds()
         if not bounding_box:
             raise ValueError("Could not get bounding box for element")
         return BoundingBox(
@@ -76,7 +76,7 @@ class PydollWebElement(BaseWebElement):
         """
         if clear_before:
             await self.clear()
-        await self.web_element.type_text(text=text, humanize=True, interval=interval)
+        await self.web_element.type_text(text=text, humanize=True)
 
     async def clear(self) -> None:
         """
@@ -201,7 +201,7 @@ class PydollTollKit(BaseBrowserToolkit):
             await self.clear(selector=selector)
 
         element = await self.page.query(expression=selector, timeout=0, find_all=False, raise_exc=True)
-        await element.type_text(text=text, humanize=True, interval=interval)
+        await element.type_text(text=text, humanize=True)
 
     async def clear(self, selector: str) -> None:
         """
@@ -268,7 +268,7 @@ class PydollTollKit(BaseBrowserToolkit):
 
         :return: str - current URL
         """
-        return await self.page.current_url
+        return await self.page.current_url()
 
     @property
     async def title(self) -> str:
@@ -277,7 +277,7 @@ class PydollTollKit(BaseBrowserToolkit):
 
         :return: str - page title
         """
-        return await self.page.title
+        return await self.page.title()
 
     @property
     async def page_source(self) -> str:
@@ -286,7 +286,7 @@ class PydollTollKit(BaseBrowserToolkit):
 
         :return: str - page source
         """
-        return await self.page.page_source
+        return await self.page.page_source()
 
     async def get_text(self, selector: str) -> str:
         """
@@ -296,7 +296,7 @@ class PydollTollKit(BaseBrowserToolkit):
         :return: str - text of the element
         """
         element = await self.page.query(expression=selector, timeout=0, find_all=False, raise_exc=True)
-        return await element.text
+        return await element.text()
 
     async def get_attribute(self, selector: str, attribute: str) -> str | None:
         """
