@@ -1,8 +1,10 @@
 [project]
 name = "browser-toolkit"
 license = "MIT"
-version = "0.0.1a4"
+version = "0.0.1a5"
 description = "Toolkit that provides a single inteface to interact with different browser automations."
+authors = [{ name = "toriium" }]
+keywords = ["Automations", "Scraping", "Crawling", "pydoll", "camoucat", "playwright", "selenium"]
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
@@ -34,5 +36,7 @@ dev = [
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 
-
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
 
